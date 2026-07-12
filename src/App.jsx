@@ -50,31 +50,48 @@ const AppLayout = ({ children }) => {
 };
 
 // ============================================
+// LAYOUT SIN NAVBAR (para login/register)
+// ============================================
+const AuthLayout = ({ children }) => {
+  return (
+    <main className="min-vh-100 d-flex align-items-center" style={{ backgroundColor: '#f8f9fa' }}>
+      <div className="container">
+        {children}
+      </div>
+    </main>
+  );
+};
+
+// ============================================
 // COMPONENTE PRINCIPAL DE RUTAS
 // ============================================
 function AppRoutes() {
+  const { isAuthenticated } = useAuth();
+  
   return (
     <Routes>
-      {/* RUTAS PÚBLICAS */}
-      <Route path="/" element={
-        <AppLayout>
-          <DashboardPage />
-        </AppLayout>
-      } />
-      
+      {/* RUTAS PÚBLICAS (sin Navbar) */}
       <Route path="/login" element={
-        <AppLayout>
+        <AuthLayout>
           <Login />
-        </AppLayout>
+        </AuthLayout>
       } />
       
       <Route path="/register" element={
-        <AppLayout>
+        <AuthLayout>
           <Register />
-        </AppLayout>
+        </AuthLayout>
       } />
       
-      {/* RUTAS PROTEGIDAS (requieren autenticación) */}
+      {/* RUTAS PROTEGIDAS (con Navbar) */}
+      <Route path="/" element={
+        <ProtectedRoute>
+          <AppLayout>
+            <DashboardPage />
+          </AppLayout>
+        </ProtectedRoute>
+      } />
+      
       <Route path="/dashboard" element={
         <ProtectedRoute>
           <AppLayout>

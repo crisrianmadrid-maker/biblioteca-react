@@ -44,7 +44,7 @@ const Register = () => {
     const result = await register(userData);
     
     if (result.success) {
-      setSuccess('Registro exitoso. Ahora puedes iniciar sesión.');
+      setSuccess('✅ Registro exitoso. Ahora puedes iniciar sesión.');
       setTimeout(() => navigate('/login'), 2000);
     } else {
       setError(result.error);
@@ -53,22 +53,26 @@ const Register = () => {
   };
 
   return (
-    <div className="container mt-5">
-      <div className="row justify-content-center">
-        <div className="col-md-6 col-lg-5">
-          <div className="card shadow-lg">
-            <div className="card-body p-4">
-              <h2 className="text-center mb-4">
-                <i className="bi bi-person-plus text-primary me-2"></i>
-                Registrarse
-              </h2>
-              
-              {error && <Alert message={error} type="danger" onClose={() => setError(null)} />}
-              {success && <Alert message={success} type="success" onClose={() => setSuccess(null)} />}
-              
-              <form onSubmit={handleSubmit}>
-                <div className="mb-3">
-                  <label htmlFor="nombre" className="form-label">Nombre Completo</label>
+    <div className="row justify-content-center">
+      <div className="col-md-6 col-lg-5">
+        <div className="card shadow-lg border-0">
+          <div className="card-body p-5">
+            <div className="text-center mb-4">
+              <i className="bi bi-person-plus text-primary" style={{ fontSize: '3rem' }}></i>
+              <h2 className="mt-2">Crear Cuenta</h2>
+              <p className="text-muted">Regístrate para comenzar</p>
+            </div>
+            
+            {error && <Alert message={error} type="danger" onClose={() => setError(null)} />}
+            {success && <Alert message={success} type="success" onClose={() => setSuccess(null)} />}
+            
+            <form onSubmit={handleSubmit}>
+              <div className="mb-3">
+                <label htmlFor="nombre" className="form-label fw-bold">Nombre Completo</label>
+                <div className="input-group">
+                  <span className="input-group-text">
+                    <i className="bi bi-person"></i>
+                  </span>
                   <input
                     type="text"
                     id="nombre"
@@ -80,9 +84,14 @@ const Register = () => {
                     required
                   />
                 </div>
-                
-                <div className="mb-3">
-                  <label htmlFor="email" className="form-label">Email</label>
+              </div>
+              
+              <div className="mb-3">
+                <label htmlFor="email" className="form-label fw-bold">Email</label>
+                <div className="input-group">
+                  <span className="input-group-text">
+                    <i className="bi bi-envelope"></i>
+                  </span>
                   <input
                     type="email"
                     id="email"
@@ -94,9 +103,14 @@ const Register = () => {
                     required
                   />
                 </div>
-                
-                <div className="mb-3">
-                  <label htmlFor="password" className="form-label">Contraseña</label>
+              </div>
+              
+              <div className="mb-3">
+                <label htmlFor="password" className="form-label fw-bold">Contraseña</label>
+                <div className="input-group">
+                  <span className="input-group-text">
+                    <i className="bi bi-lock"></i>
+                  </span>
                   <input
                     type="password"
                     id="password"
@@ -108,9 +122,14 @@ const Register = () => {
                     required
                   />
                 </div>
-                
-                <div className="mb-3">
-                  <label htmlFor="confirmPassword" className="form-label">Confirmar Contraseña</label>
+              </div>
+              
+              <div className="mb-3">
+                <label htmlFor="confirmPassword" className="form-label fw-bold">Confirmar Contraseña</label>
+                <div className="input-group">
+                  <span className="input-group-text">
+                    <i className="bi bi-shield-lock"></i>
+                  </span>
                   <input
                     type="password"
                     id="confirmPassword"
@@ -122,28 +141,31 @@ const Register = () => {
                     required
                   />
                 </div>
-                
-                <button 
-                  type="submit" 
-                  className="btn btn-primary w-100"
-                  disabled={loading}
-                >
-                  {loading ? (
-                    <>
-                      <span className="spinner-border spinner-border-sm me-2"></span>
-                      Registrando...
-                    </>
-                  ) : (
-                    'Registrarse'
-                  )}
-                </button>
-              </form>
-              
-              <div className="text-center mt-3">
-                <p className="mb-0">
-                  ¿Ya tienes cuenta? <Link to="/login">Inicia sesión aquí</Link>
-                </p>
               </div>
+              
+              <button 
+                type="submit" 
+                className="btn btn-success w-100 py-2 fw-bold"
+                disabled={loading}
+              >
+                {loading ? (
+                  <>
+                    <span className="spinner-border spinner-border-sm me-2"></span>
+                    Registrando...
+                  </>
+                ) : (
+                  <>
+                    <i className="bi bi-person-plus me-2"></i>
+                    Registrarse
+                  </>
+                )}
+              </button>
+            </form>
+            
+            <div className="text-center mt-4">
+              <p className="mb-0">
+                ¿Ya tienes cuenta? <Link to="/login" className="fw-bold">Inicia sesión aquí</Link>
+              </p>
             </div>
           </div>
         </div>
