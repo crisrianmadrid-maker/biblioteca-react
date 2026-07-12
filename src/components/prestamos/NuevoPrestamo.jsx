@@ -29,6 +29,9 @@ const NuevoPrestamo = ({ onSuccess }) => {
     }
   };
 
+  // ============================================
+  // 🔥 CORRECCIÓN: Ahora enviamos id_usuario
+  // ============================================
   const handleSubmit = async (e) => {
     e.preventDefault();
     
@@ -41,12 +44,24 @@ const NuevoPrestamo = ({ onSuccess }) => {
     setError(null);
 
     try {
+      // Obtener el usuario del localStorage
+      const userData = JSON.parse(localStorage.getItem('user') || '{}');
+      const id_usuario = userData.id_usuario || 4; // Si no hay, usa 4 (Angel Lopez)
+      
+      console.log('👤 Usuario ID:', id_usuario);
+      console.log('📚 Libro ID:', selectedLibro);
+      
       const data = {
+        id_usuario: parseInt(id_usuario),
         id_libro: parseInt(selectedLibro),
         fecha_devolucion: fechaDevolucion || undefined
       };
       
-      await prestamosService.create(data);
+      console.log('📦 Enviando datos:', data);
+      
+      const response = await prestamosService.create(data);
+      console.log('✅ Respuesta:', response.data);
+      
       setSuccess('Préstamo registrado correctamente');
       
       setSelectedLibro('');
@@ -58,6 +73,7 @@ const NuevoPrestamo = ({ onSuccess }) => {
       
       setTimeout(() => setSuccess(null), 3000);
     } catch (err) {
+      console.error('❌ Error:', err);
       const mensaje = err.response?.data?.mensaje || 'Error al crear el préstamo';
       setError(mensaje);
       setTimeout(() => setError(null), 5000);
