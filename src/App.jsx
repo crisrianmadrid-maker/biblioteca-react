@@ -2,21 +2,31 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 
-// Componentes
+// Componentes de Layout
 import Navbar from './components/common/Navbar';
+
+// Componentes de Autenticación
 import Login from './components/auth/Login';
 import Register from './components/auth/Register';
+
+// Componentes de Páginas
+import DashboardPage from './pages/DashboardPage';
 import AutoresList from './components/autores/AutoresList';
 import LibrosList from './components/libros/LibrosList';
 import PrestamosPage from './pages/PrestamosPage';
-import DashboardPage from './pages/DashboardPage';
+
+// Componentes Comunes
 import LoadingSpinner from './components/common/LoadingSpinner';
 
-// Componente protegido
+// ============================================
+// COMPONENTE PARA RUTAS PROTEGIDAS
+// ============================================
 const ProtectedRoute = ({ children }) => {
   const { isAuthenticated, loading } = useAuth();
   
-  if (loading) return <LoadingSpinner />;
+  if (loading) {
+    return <LoadingSpinner message="Verificando autenticación..." />;
+  }
   
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
@@ -25,7 +35,9 @@ const ProtectedRoute = ({ children }) => {
   return children;
 };
 
-// Layout principal
+// ============================================
+// LAYOUT PRINCIPAL (con Navbar)
+// ============================================
 const AppLayout = ({ children }) => {
   return (
     <>
@@ -37,9 +49,13 @@ const AppLayout = ({ children }) => {
   );
 };
 
+// ============================================
+// COMPONENTE PRINCIPAL DE RUTAS
+// ============================================
 function AppRoutes() {
   return (
     <Routes>
+      {/* RUTAS PÚBLICAS */}
       <Route path="/" element={
         <AppLayout>
           <DashboardPage />
@@ -58,6 +74,7 @@ function AppRoutes() {
         </AppLayout>
       } />
       
+      {/* RUTAS PROTEGIDAS (requieren autenticación) */}
       <Route path="/dashboard" element={
         <ProtectedRoute>
           <AppLayout>
@@ -90,11 +107,15 @@ function AppRoutes() {
         </ProtectedRoute>
       } />
       
+      {/* RUTA 404 - Redireccionar a inicio */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
 
+// ============================================
+// COMPONENTE PRINCIPAL APP
+// ============================================
 function App() {
   return (
     <Router>
