@@ -10,7 +10,7 @@ import Login from './components/auth/Login';
 import Register from './components/auth/Register';
 
 // Componentes de Páginas
-import DashboardPage from './pages/DashboardPage';
+import HomePage from './pages/HomePage';
 import AutoresList from './components/autores/AutoresList';
 import LibrosList from './components/libros/LibrosList';
 import PrestamosPage from './pages/PrestamosPage';
@@ -67,7 +67,7 @@ const AuthLayout = ({ children }) => {
 // ============================================
 function AppRoutes() {
   const { isAuthenticated } = useAuth();
-  
+
   return (
     <Routes>
       {/* RUTAS PÚBLICAS (sin Navbar) */}
@@ -83,23 +83,14 @@ function AppRoutes() {
         </AuthLayout>
       } />
       
-      {/* RUTAS PROTEGIDAS (con Navbar) */}
+      {/* 🔥 RUTA PRINCIPAL - HomePage (pública) */}
       <Route path="/" element={
-        <ProtectedRoute>
-          <AppLayout>
-            <DashboardPage />
-          </AppLayout>
-        </ProtectedRoute>
+        <AppLayout>
+          <HomePage />
+        </AppLayout>
       } />
       
-      <Route path="/dashboard" element={
-        <ProtectedRoute>
-          <AppLayout>
-            <DashboardPage />
-          </AppLayout>
-        </ProtectedRoute>
-      } />
-      
+      {/* RUTAS PROTEGIDAS (requieren autenticación) */}
       <Route path="/autores" element={
         <ProtectedRoute>
           <AppLayout>

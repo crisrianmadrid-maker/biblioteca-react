@@ -18,6 +18,12 @@ const PrestamosPage = () => {
   const [fechaDevolucion, setFechaDevolucion] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
+  // Obtener el ID del usuario autenticado
+  const getUsuarioId = () => {
+    const userData = JSON.parse(localStorage.getItem('user') || '{}');
+    return userData.id_usuario || 1; // Si no hay, usa 1 (Francisco Delgado)
+  };
+
   // Cargar datos al iniciar
   useEffect(() => {
     cargarDatos();
@@ -26,11 +32,8 @@ const PrestamosPage = () => {
   const cargarDatos = async () => {
     setLoading(true);
     try {
-      // Obtener el usuario del localStorage
-      const userData = JSON.parse(localStorage.getItem('user') || '{}');
-      const id_usuario = userData.id_usuario || 4;
-
-      console.log('👤 Cargando datos para usuario:', id_usuario);
+      const id_usuario = getUsuarioId();
+      console.log('👤 Cargando datos para usuario ID:', id_usuario);
 
       // Cargar préstamos del usuario
       const response = await prestamosService.getMisPrestamos();
@@ -73,8 +76,7 @@ const PrestamosPage = () => {
     setError(null);
 
     try {
-      const userData = JSON.parse(localStorage.getItem('user') || '{}');
-      const id_usuario = userData.id_usuario || 4;
+      const id_usuario = getUsuarioId();
       
       console.log('📦 Enviando préstamo:', {
         id_usuario,

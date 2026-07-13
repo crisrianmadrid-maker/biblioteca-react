@@ -16,7 +16,7 @@ const Navbar = () => {
     return (
       <nav className="navbar navbar-expand-lg navbar-dark bg-primary shadow">
         <div className="container">
-          <Link className="navbar-brand fw-bold" to="/login">
+          <Link className="navbar-brand fw-bold" to="/">
             <i className="bi bi-book me-2"></i>
             Biblioteca Digital
           </Link>
@@ -46,7 +46,7 @@ const Navbar = () => {
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-primary shadow">
       <div className="container">
-        <Link className="navbar-brand fw-bold" to="/dashboard">
+        <Link className="navbar-brand fw-bold" to="/">
           <i className="bi bi-book me-2"></i>
           Biblioteca Digital
         </Link>
@@ -63,8 +63,8 @@ const Navbar = () => {
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav me-auto">
             <li className="nav-item">
-              <Link className="nav-link" to="/dashboard">
-                <i className="bi bi-speedometer2 me-1"></i> Dashboard
+              <Link className="nav-link" to="/">
+                <i className="bi bi-house me-1"></i> Inicio
               </Link>
             </li>
             <li className="nav-item">
